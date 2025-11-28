@@ -1,0 +1,535 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="pt-BR">\
+<head>\
+<meta charset="utf-8" />\
+<meta name="viewport" content="width=device-width,initial-scale=1" />\
+<title>Calculadora PB IV \'97 Pantera Cor-de-Rosa</title>\
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">\
+<style>\
+  :root\{\
+    --bg:#fff0f8;\
+    --card:#fff7fb;\
+    --pink-1:#ffd6ec;\
+    --pink-2:#ff88c9;\
+    --accent:#d1268f;\
+    --muted:#6b2a4a;\
+    --success:#0b9b5a;\
+    --danger:#c62828;\
+    --glass: rgba(255,255,255,0.6);\
+    --radius:18px;\
+  \}\
+  *\{box-sizing:border-box\}\
+  body\{\
+    font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;\
+    margin:0;\
+    min-height:100vh;\
+    background:linear-gradient(180deg,var(--bg),#ffeaf6 60%);\
+    color:var(--muted);\
+    display:flex;\
+    align-items:center;\
+    justify-content:center;\
+    padding:28px;\
+  \}\
+\
+  .wrap\{\
+    width:100%;\
+    max-width:920px;\
+    background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,255,0.95));\
+    border-radius:22px;\
+    box-shadow: 0 10px 30px rgba(203,36,123,0.12);\
+    padding:22px;\
+    display:grid;\
+    grid-template-columns: 360px 1fr;\
+    gap:18px;\
+    align-items:start;\
+  \}\
+\
+  /* SIDEBAR / AVATAR */\
+  .aside\{\
+    padding:18px;\
+    border-radius:16px;\
+    background:linear-gradient(180deg,var(--pink-1),#fff0f0);\
+    min-height:380px;\
+    display:flex;\
+    flex-direction:column;\
+    gap:12px;\
+    align-items:center;\
+    justify-content:flex-start;\
+    position:relative;\
+    overflow:hidden;\
+  \}\
+\
+  .brand\{\
+    text-align:center;\
+    margin-top:6px;\
+  \}\
+  h1\{\
+    font-size:20px;\
+    margin:8px 0 2px;\
+    color:var(--accent);\
+  \}\
+  p.lead\{\
+    margin:0;\
+    font-size:13px;\
+    color:#6b2a4a;\
+    opacity:0.9;\
+  \}\
+\
+  /* animated SVG panther */\
+  .panther-wrap\{\
+    width:220px;\
+    height:180px;\
+    display:flex;\
+    align-items:center;\
+    justify-content:center;\
+    margin-top:4px;\
+  \}\
+  /* floating animation */\
+  .float \{\
+    animation: float 4.6s ease-in-out infinite;\
+    transform-origin: center;\
+  \}\
+  @keyframes float \{\
+    0% \{ transform: translateY(0) rotate(-2deg); \}\
+    50% \{ transform: translateY(-10px) rotate(2deg); \}\
+    100% \{ transform: translateY(0) rotate(-2deg); \}\
+  \}\
+\
+  .card\{\
+    padding:16px;\
+    border-radius:14px;\
+    background:var(--card);\
+    border:1px solid rgba(255,182,203,0.35);\
+    width:100%;\
+  \}\
+\
+  /* FORM */\
+  form .section-title\{\
+    display:flex;\
+    align-items:center;\
+    gap:12px;\
+    margin-bottom:6px;\
+  \}\
+  .section-title h3\{ margin:0; color:var(--accent); font-size:15px; \}\
+  label\{\
+    display:block;\
+    font-size:13px;\
+    margin-bottom:6px;\
+    color:#4a0143;\
+  \}\
+  input[type=number]\{\
+    width:100%;\
+    padding:12px 14px;\
+    border-radius:12px;\
+    border:2px solid #ffd0eb;\
+    font-size:15px;\
+    outline:none;\
+    background:white;\
+    box-shadow: inset 0 1px 0 rgba(0,0,0,0.02);\
+  \}\
+  .grid-2\{\
+    display:grid;\
+    grid-template-columns:1fr 1fr;\
+    gap:10px;\
+  \}\
+\
+  /* buttons */\
+  .btn\{\
+    display:inline-flex;\
+    align-items:center;\
+    justify-content:center;\
+    gap:8px;\
+    padding:12px 16px;\
+    border-radius:999px;\
+    border:none;\
+    cursor:pointer;\
+    font-weight:600;\
+    font-size:15px;\
+    box-shadow: 0 6px 18px rgba(209,38,143,0.14);\
+  \}\
+  .btn-primary\{\
+    background:linear-gradient(90deg,var(--pink-2),#ff4fa9);\
+    color:white;\
+  \}\
+  .btn-ghost\{\
+    background:transparent;\
+    border:2px dashed rgba(209,38,143,0.12);\
+    color:var(--accent);\
+  \}\
+\
+  .controls\{\
+    display:flex;\
+    gap:10px;\
+    margin-top:12px;\
+  \}\
+\
+  /* RESULT */\
+  #resultado\{\
+    margin-top:14px;\
+    padding:14px;\
+    border-radius:12px;\
+    background:linear-gradient(180deg,#fff8fb,#fff2fb);\
+    border:1px solid rgba(255,182,203,0.35);\
+    font-size:15px;\
+  \}\
+  .aprovado\{ color:var(--success); font-weight:700; \}\
+  .reprovado\{ color:var(--danger); font-weight:700; \}\
+\
+  /* History list */\
+  .history\{\
+    margin-top:12px;\
+    width:100%;\
+  \}\
+  .history h4\{ margin:8px 0 6px; font-size:13px; color:#6b2a4a; \}\
+  .history-list\{\
+    display:flex;\
+    flex-direction:column;\
+    gap:8px;\
+    max-height:180px;\
+    overflow:auto;\
+    padding-right:6px;\
+  \}\
+  .hist-item\{\
+    background:linear-gradient(180deg,#fff,#fff6fb);\
+    padding:10px;\
+    border-radius:10px;\
+    border:1px solid rgba(255,182,203,0.25);\
+    display:flex;\
+    align-items:center;\
+    justify-content:space-between;\
+    gap:8px;\
+  \}\
+  .hist-item small\{ color:#80335a; font-weight:600 \}\
+\
+  /* responsive */\
+  @media (max-width:880px)\{\
+    .wrap\{ grid-template-columns:1fr; padding:18px; \}\
+    .aside\{ order:2; \}\
+  \}\
+</style>\
+</head>\
+<body>\
+\
+<div class="wrap" role="main">\
+  <!-- SIDEBAR -->\
+  <aside class="aside" aria-label="Painel lateral">\
+    <div class="panther-wrap">\
+      <!-- stylized original "panther" SVG (not a copyrighted exact character) -->\
+      <svg class="float" width="260" height="160" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">\
+        <defs>\
+          <linearGradient id="g1" x1="0" x2="1">\
+            <stop offset="0" stop-color="#ff9adf"/>\
+            <stop offset="1" stop-color="#ff66c4"/>\
+          </linearGradient>\
+        </defs>\
+        <!-- body -->\
+        <ellipse cx="130" cy="100" rx="90" ry="36" fill="url(#g1)" opacity="0.95"/>\
+        <!-- head -->\
+        <path d="M85 70 C84 50,110 36,130 45 C150 36,176 50,175 70 C190 78,197 96,180 100 C170 103,150 96,130 96 C110 96,90 102,80 98 C64 94,64 84,85 70 Z" fill="#ff9adf" stroke="#ff66c4" stroke-width="2"/>\
+        <!-- eye -->\
+        <circle cx="138" cy="70" r="4" fill="#fff"/>\
+        <circle cx="140" cy="70" r="2" fill="#3a0b2a"/>\
+        <!-- tail -->\
+        <path d="M210 90 C235 70,260 40,250 30" stroke="#ff66c4" stroke-width="6" stroke-linecap="round" fill="none"/>\
+        <!-- paw -->\
+        <circle cx="80" cy="120" r="8" fill="#ffb0e0"/>\
+        <!-- whisker simple -->\
+        <path d="M155 78 L170 76" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>\
+      </svg>\
+    </div>\
+\
+    <div class="brand" aria-hidden="false">\
+      <h1>Calculadora PB IV</h1>\
+      <p class="lead">Modo Pantera Cor-de-Rosa \'95 Seu ajudante de ciclo cl\'ednico</p>\
+    </div>\
+\
+    <div class="card" style="width:100%; margin-top:6px; text-align:center;">\
+      <strong>Salvar autom\'e1tico</strong>\
+      <p style="margin:6px 0 0; font-size:13px;">As \'faltimas notas ficam salvas no seu navegador. Use o hist\'f3rico para restaurar.</p>\
+      <div class="history" id="history-area">\
+        <h4>Hist\'f3rico</h4>\
+        <div class="history-list" id="history-list"></div>\
+      </div>\
+    </div>\
+  </aside>\
+\
+  <!-- MAIN -->\
+  <main>\
+    <div class="card" role="form" aria-labelledby="titulo">\
+      <div class="section-title">\
+        <h3 id="titulo">Entradas \'97 Sess\'e3o Tutorial</h3>\
+      </div>\
+\
+      <form id="calcForm" onsubmit="event.preventDefault(); calcular();">\
+        <div style="display:flex; gap:12px;">\
+          <div style="flex:1;">\
+            <label for="c1">Cognitiva 1</label>\
+            <input id="c1" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+          </div>\
+          <div style="flex:1;">\
+            <label for="c2">Cognitiva 2</label>\
+            <input id="c2" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+          </div>\
+        </div>\
+\
+        <div style="margin-top:10px;">\
+          <label for="formativa">Formativa</label>\
+          <input id="formativa" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+        </div>\
+\
+        <hr style="margin:16px 0; border:none; border-top:1px solid rgba(209,38,143,0.06)">\
+\
+        <div class="section-title"><h3>Entradas \'97 Pr\'e1ticas</h3></div>\
+        <div class="grid-2">\
+          <div>\
+            <label for="micro1">Prova 1 Microbiologia</label>\
+            <input id="micro1" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+          </div>\
+          <div>\
+            <label for="micro2">Prova 2 Microbiologia</label>\
+            <input id="micro2" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+          </div>\
+        </div>\
+        <div style="margin-top:10px;">\
+          <label for="patologia">Patologia</label>\
+          <input id="patologia" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="0 - 10" />\
+        </div>\
+\
+        <div class="controls" style="margin-top:14px;">\
+          <button class="btn btn-primary" type="button" onclick="calcular()" title="Calcular agora">Calcular Nota Final</button>\
+          <button class="btn btn-ghost" type="button" onclick="limpar()" title="Limpar campos">Limpar</button>\
+          <button class="btn btn-ghost" type="button" onclick="forcarSalvar()" title="Salvar agora">Salvar</button>\
+        </div>\
+\
+        <div id="resultado" aria-live="polite" style="margin-top:12px;">\
+          <strong>Resultado:</strong>\
+          <div id="resultado-content" style="margin-top:8px; font-size:15px; color:#5a2350;">Preencha as notas e clique em <em>Calcular Nota Final</em>.</div>\
+        </div>\
+      </form>\
+    </div>\
+\
+    <div style="margin-top:12px;" class="card">\
+      <strong>Dicas e funcionalidades</strong>\
+      <ul style="margin:8px 0 0; padding-left:18px; color:#6b2a4a;">\
+        <li>Salvamento autom\'e1tico a cada altera\'e7\'e3o (local browser).</li>\
+        <li>Hist\'f3rico das \'faltimas 10 execu\'e7\'f5es \'97 toque para restaurar os valores.</li>\
+        <li>Bot\'f5es arredondados para uso confort\'e1vel em celular.</li>\
+        <li>Mensagens claras: quando atingir 6,0 ou quanto falta.</li>\
+      </ul>\
+    </div>\
+\
+    <div style="margin-top:12px; font-size:13px; color:#7a365a;">\
+      <strong>Observa\'e7\'e3o:</strong> para publicar no Vercel, veja as instru\'e7\'f5es no final desta p\'e1gina.\
+    </div>\
+  </main>\
+</div>\
+\
+<script>\
+/* ======= L\'d3GICA ======= */\
+// m\'e9dia m\'ednima para aprova\'e7\'e3o\
+const MEDIA_MINIMA = 6.0;\
+const STORAGE_KEY = 'pbiv_calc_data_v1';\
+const HISTORY_KEY = 'pbiv_calc_history_v1';\
+const HISTORY_LIMIT = 10;\
+\
+const inputs = ['c1','c2','formativa','micro1','micro2','patologia'];\
+\
+function getValues()\{\
+  const vals = \{\};\
+  inputs.forEach(id => \{\
+    const v = parseFloat(document.getElementById(id).value);\
+    vals[id] = Number.isFinite(v) ? v : 0;\
+  \});\
+  return vals;\
+\}\
+\
+function setValues(obj)\{\
+  inputs.forEach(id => \{\
+    if (obj && obj[id] !== undefined) document.getElementById(id).value = obj[id];\
+  \});\
+  // trigger calculation preview\
+  calcular(false);\
+\}\
+\
+function calcular(save=true)\{\
+  const v = getValues();\
+\
+  // Sess\'e3o Tutorial = 0.8*(C1 + C2) + 0.2*Formativa\
+  const sessaoTutorial = 0.8 * (v.c1 + v.c2) + 0.2 * v.formativa;\
+\
+  // Pr\'e1ticas = micro1 + micro2 + patologia\
+  const praticas = v.micro1 + v.micro2 + v.patologia;\
+\
+  // Nota Final = sessaoTutorial*0.7 + praticas*0.3\
+  const notaFinal = (sessaoTutorial * 0.7) + (praticas * 0.3);\
+\
+  // render resultado\
+  const resBox = document.getElementById('resultado-content');\
+  let html = '';\
+  html += `<div><strong>Sess\'e3o Tutorial:</strong> $\{sessaoTutorial.toFixed(2)\}</div>`;\
+  html += `<div><strong>Pr\'e1ticas:</strong> $\{praticas.toFixed(2)\}</div>`;\
+  html += `<div style="margin-top:6px;"><strong>Nota Final PB IV:</strong> $\{notaFinal.toFixed(2)\}</div>`;\
+\
+  if (notaFinal < MEDIA_MINIMA) \{\
+    const falta = (MEDIA_MINIMA - notaFinal).toFixed(2);\
+    html += `<div style="margin-top:8px;" class="reprovado">Poxa, voc\'ea n\'e3o atingiu a m\'e9dia. Faltaram <strong>$\{falta\}</strong> pontos para chegar em $\{MEDIA_MINIMA.toFixed(2)\}.</div>`;\
+  \} else \{\
+    html += `<div style="margin-top:8px;" class="aprovado">Voc\'ea atingiu a m\'e9dia! Feliz ciclo cl\'ednico! \uc0\u55356 \u57225 \u55357 \u56470 </div>`;\
+  \}\
+\
+  resBox.innerHTML = html;\
+\
+  // salvar automaticamente (se requisitado)\
+  if (save) \{\
+    salvarLocal();\
+    pushHistory(\{\
+      date: new Date().toISOString(),\
+      inputs: getValues(),\
+      resultado: notaFinal.toFixed(2)\
+    \});\
+  \}\
+\}\
+\
+/* ======= SALVAMENTO LOCAL e HIST\'d3RICO ======= */\
+function salvarLocal()\{\
+  const payload = \{ ts: new Date().toISOString(), values: getValues() \};\
+  try \{\
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));\
+    // optional visual cue could be added\
+  \} catch(e)\{\
+    console.warn('Erro ao salvar no localStorage', e);\
+  \}\
+\}\
+\
+function carregarLocal()\{\
+  try\{\
+    const raw = localStorage.getItem(STORAGE_KEY);\
+    if (!raw) return false;\
+    const data = JSON.parse(raw);\
+    if (data && data.values) \{\
+      setValues(data.values);\
+      return true;\
+    \}\
+  \}catch(e)\{\
+    console.warn('Erro ao carregar localStorage', e);\
+  \}\
+  return false;\
+\}\
+\
+function pushHistory(entry)\{\
+  try\{\
+    const raw = localStorage.getItem(HISTORY_KEY);\
+    let arr = raw ? JSON.parse(raw) : [];\
+    arr.unshift(entry);\
+    if (arr.length > HISTORY_LIMIT) arr = arr.slice(0, HISTORY_LIMIT);\
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));\
+    renderHistory();\
+  \}catch(e)\{ console.warn(e); \}\
+\}\
+\
+function renderHistory()\{\
+  const area = document.getElementById('history-list');\
+  area.innerHTML = '';\
+  try\{\
+    const raw = localStorage.getItem(HISTORY_KEY);\
+    const arr = raw ? JSON.parse(raw) : [];\
+    if (!arr.length)\{\
+      area.innerHTML = '<small style="opacity:0.7">Nenhum hist\'f3rico ainda \'97 suas execu\'e7\'f5es ser\'e3o salvas automaticamente.</small>';\
+      return;\
+    \}\
+    arr.forEach((h, idx) => \{\
+      const date = new Date(h.date).toLocaleString();\
+      const item = document.createElement('div');\
+      item.className = 'hist-item';\
+      item.innerHTML = `<div><small>$\{date\}</small><div style="font-size:13px; color:#6b2a4a">Nota: <strong>$\{h.resultado\}</strong></div></div>\
+                        <div style="display:flex; gap:8px; align-items:center;">\
+                          <button class="btn btn-ghost" style="padding:8px 10px; border-radius:10px;" onclick='restoreHistory($\{idx\})'>Restaurar</button>\
+                        </div>`;\
+      area.appendChild(item);\
+    \});\
+  \}catch(e)\{\
+    console.warn('Erro renderHistory',e);\
+  \}\
+\}\
+\
+function restoreHistory(idx)\{\
+  try\{\
+    const raw = localStorage.getItem(HISTORY_KEY);\
+    const arr = raw ? JSON.parse(raw) : [];\
+    const entry = arr[idx];\
+    if (!entry) return;\
+    setValues(entry.inputs);\
+    // calculate and save as new entry\
+    calcular(true);\
+    // scroll up to result\
+    window.scrollTo(\{top:0, behavior:'smooth'\});\
+  \}catch(e)\{ console.warn(e); \}\
+\}\
+\
+function forcarSalvar()\{\
+  salvarLocal();\
+  const rc = document.getElementById('resultado-content');\
+  rc.innerHTML += `<div style="margin-top:8px; font-size:13px; color:#6b2a4a">Salvo manualmente em $\{new Date().toLocaleTimeString()\}.</div>`;\
+\}\
+\
+/* ======= UTILIDADES: limpar campos ======= */\
+function limpar()\{\
+  inputs.forEach(id => document.getElementById(id).value = '');\
+  document.getElementById('resultado-content').innerHTML = 'Campos limpos. Preencha e clique em Calcular Nota Final.';\
+  salvarLocal();\
+\}\
+\
+/* ======= Auto-save on change ======= */\
+inputs.forEach(id => \{\
+  const el = document.getElementById(id);\
+  el.addEventListener('input', () => \{\
+    // small debounce: calculate after brief pause\
+    if (window._calcTimeout) clearTimeout(window._calcTimeout);\
+    window._calcTimeout = setTimeout(()=> \{\
+      calcular(true);\
+    \}, 650);\
+  \});\
+\});\
+\
+/* initial load */\
+(function init()\{\
+  renderHistory();\
+  const loaded = carregarLocal();\
+  if (!loaded) \{\
+    // default placeholder demo values (optional)\
+    document.getElementById('c1').value = '';\
+    document.getElementById('c2').value = '';\
+    document.getElementById('formativa').value = '';\
+    document.getElementById('micro1').value = '';\
+    document.getElementById('micro2').value = '';\
+    document.getElementById('patologia').value = '';\
+  \} else \{\
+    // recalc with loaded values\
+    calcular(false);\
+  \}\
+\})();\
+</script>\
+\
+<!-- ===== DEPLOY INSTRUCTIONS (visible on page bottom as comments for you) =====\
+Para publicar no Vercel (passo a passo r\'e1pido):\
+\
+1. Crie um reposit\'f3rio no GitHub com este arquivo `index.html`.\
+2. Acesse https://vercel.com e fa\'e7a login (use GitHub).\
+3. Clique em "New Project" -> Import Git Repository -> selecione seu repo.\
+4. Nas op\'e7\'f5es, escolha "Framework Preset: Other" ou "Static Site" e aponte a pasta raiz.\
+5. Deploy! O Vercel criar\'e1 um dom\'ednio gratuito do tipo https://<seu-projeto>.vercel.app\
+6. (Opcional) Configure o nome do projeto no painel do Vercel para personalizar a URL.\
+\
+Se quiser, eu posso preparar um `README.md` pronto para voc\'ea colar no repo com esses passos.\
+================ END DEPLOY INSTRUCTIONS ===== -->\
+\
+</body>\
+</html>\
+}
